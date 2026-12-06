@@ -81,6 +81,7 @@
     <string name="releases">Releases</string>
     <string name="open_in_browser">Open in browser</string>
     <string name="no_browser_found">The link could not be opened: no browser was found on your device</string>
+    <string name="switched_to_account">Switched to %1$s</string>
     <string name="link_copied">Link copied</string>
     <string name="wrap_lines">Wrap lines</string>
     <string name="follow_renames">Follow renames</string>

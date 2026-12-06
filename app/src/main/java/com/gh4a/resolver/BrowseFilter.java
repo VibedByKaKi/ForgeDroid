@@ -38,6 +38,7 @@ public class BrowseFilter extends AppCompatActivity {
         IntentUtils.InitialCommentMarker initialComment =
                 getIntent().getParcelableExtra(EXTRA_INITIAL_COMMENT);
 
+        IntentUtils.switchToAccountForUri(this, uri);
         LinkParser.ParseResult result = LinkParser.parseUri(this, uri, initialComment);
         if (result == null) {
             IntentUtils.launchBrowser(this, uri, flags);

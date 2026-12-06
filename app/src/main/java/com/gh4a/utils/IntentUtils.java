@@ -17,6 +17,7 @@ import android.os.Parcelable;
 import android.widget.Toast;
 
 import com.gh4a.BaseActivity;
+import com.gh4a.Gh4Application;
 import com.gh4a.R;
 import com.gh4a.resolver.LinkParser;
 import com.gh4a.fragment.SettingsFragment;
@@ -66,6 +67,7 @@ public class IntentUtils {
             return;
         }
 
+        switchToAccountForUri(activity, uri);
         LinkParser.ParseResult result = LinkParser.parseUri(activity, uri, null);
         int headerColor = activity instanceof BaseActivity ? ((BaseActivity) activity).getCurrentHeaderColor() : 0;
         if (result == null) {
@@ -76,6 +78,21 @@ public class IntentUtils {
             result.loadTask.setOpenUnresolvedUriInCustomTab(headerColor);
             result.loadTask.execute();
         }
+    }
+
+    /**
+     * Makes the logged-in account on the link's host the active one, so the link can open in the
+     * app. Does nothing if the active account is already on that host or none matches.
+     */
+    public static void switchToAccountForUri(Context context, Uri uri) {
+        Gh4Application app = Gh4Application.get();
+        String accountKey = app.findAccountKeyForHost(uri.getHost());
+        if (accountKey == null || accountKey.equals(app.getAuthAccountKey())) {
+            return;
+        }
+        app.setActiveLogin(accountKey);
+        Toast.makeText(context, context.getString(R.string.switched_to_account, accountKey),
+                Toast.LENGTH_SHORT).show();
     }
 
     public static void launchBrowser(Context context, Uri uri) {

@@ -245,6 +245,30 @@ public class Gh4Application extends Application implements
         return url != null ? normalizeInstanceUrl(url) : null;
     }
 
+    /**
+     * Account key of a logged-in account on the given host, or null if there is none.
+     * The active account wins when it matches.
+     */
+    public String findAccountKeyForHost(String host) {
+        if (TextUtils.isEmpty(host)) {
+            return null;
+        }
+        String active = getAuthAccountKey();
+        String found = null;
+        for (String key : getAccounts().keySet()) {
+            String accountHost = Uri.parse(String.valueOf(getInstanceUrl(key))).getHost();
+            if (host.equalsIgnoreCase(accountHost)) {
+                if (key.equals(active)) {
+                    return key;
+                }
+                if (found == null) {
+                    found = key;
+                }
+            }
+        }
+        return found;
+    }
+
     public void addAccount(User user, String token, String instanceBaseUrl) {
         SharedPreferences prefs = getPrefs();
         String instance = normalizeInstanceUrl(instanceBaseUrl);
